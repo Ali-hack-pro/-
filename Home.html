@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فريق الملل المحترف - الكائنات المضحكة</title>
+    <style>
+        :root {
+            --primary: #FF6B6B;
+            --secondary: #4ECDC4;
+            --accent: #FFE66D;
+            --dark: #292F36;
+            --light: #F7FFF7;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            text-align: center;
+            padding: 2rem 1rem;
+            border-bottom-left-radius: 50px;
+            border-bottom-right-radius: 50px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+        
+        nav {
+            background-color: var(--dark);
+            padding: 0.5rem 1rem;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            overflow-x: auto;
+            white-space: nowrap;
+        }
+        
+        nav::-webkit-scrollbar {
+            height: 6px;
+        }
+        
+        nav::-webkit-scrollbar-track {
+            background: rgba(255,255,255,0.1);
+            border-radius: 3px;
+        }
+        
+        nav::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+        
+        nav ul {
+            display: inline-flex;
+            list-style: none;
+            padding: 0;
+        }
+        
+        nav li {
+            margin: 0 0.5rem;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 0.5rem 1rem;
+            border-radius: 30px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            font-size: 0.9rem;
+        }
+        
+        nav a:hover, nav a.active {
+            background-color: var(--accent);
+            color: var(--dark);
+            transform: translateY(-2px);
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        
+        section {
+            display: none;
+            padding: 2rem;
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 2rem;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            text-align: center;
+            font-size: 2rem;
+            border-bottom: 3px dashed var(--accent);
+            padding-bottom: 0.5rem;
+        }
+        
+        .character-card {
+            background-color: var(--light);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .character-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .character-card h3 {
+            color: var(--dark);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .character-card p {
+            margin-bottom: 1rem;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 1.5rem;
+            flex-wrap: wrap;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 0.5rem;
+            background-color: var(--accent);
+            border-radius: 10px;
+            margin: 0.5rem;
+            min-width: 120px;
+        }
+        
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+        }
+        
+        .funny-quote {
+            background-color: var(--accent);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin: 2rem 0;
+            font-style: italic;
+            text-align: center;
+            border: 2px dashed var(--primary);
+        }
+        
+        .team-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .team-member {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .team-member h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        footer {
+            background-color: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top-left-radius: 50px;
+            border-top-right-radius: 50px;
+        }
+        
+        .emoji {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .interactive-btn {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 0.5rem;
+        }
+        
+        .interactive-btn:hover {
+            background-color: var(--secondary);
+            transform: scale(1.05);
+        }
+        
+        .achievement {
+            background-color: #e9f7fe;
+            border-left: 5px solid #4ECDC4;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 0 10px 10px 0;
+        }
+        
+        .character-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+        
+        .character-button {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            border: none;
+            border-radius: 15px;
+            padding: 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .character-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.15);
+        }
+        
+        .character-button .emoji {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .character-button h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .character-button p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .team-section {
+                grid-template-columns: 1fr;
+            }
+            
+            nav a {
+                font-size: 0.85rem;
+                padding: 0.4rem 0.8rem;
+            }
+            
+            .character-buttons {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            nav a {
+                font-size: 0.8rem;
+                padding: 0.3rem 0.7rem;
+            }
+            
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.6rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>فريق الملل المحترف</h1>
+        <p class="subtitle">الكائنات المضحكة التي تعيش بيننا</p>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="#" class="nav-link active" data-target="home">الرئيسية</a></li>
+            <li><a href="#" class="nav-link" data-target="flat">المنبطح الدائم</a></li>
+            <li><a href="#" class="nav-link" data-target="hungry">الجائع المزمن</a></li>
+            <li><a href="#" class="nav-link" data-target="radio">الراديو البشري</a></li>
+            <li><a href="#" class="nav-link" data-target="team">الفريق المتكامل</a></li>
+        </ul>
+    </nav>
+    
+    <div class="container">
+        <section id="home" class="active">
+            <h2>مرحباً بك في عالم الكائنات المضحكة!</h2>
+            <div class="funny-quote">
+                <p>"الحياة مليئة بالأشخاص المميزين، لكن فريق الملل المحترف يمثلون فئة خاصة جداً!"</p>
+            </div>
+            
+            <div class="character-card">
+                <h3>عن هذا المشروع</h3>
+                <p>هذا الموقع هو دراسة نفسية فكاهية لثلاثة أنواع من البشر الذين يعيشون حالة من الملل والاكتئاب المزمن. كل منهم أتقن دوره في الحياة بطريقة مضحكة ومحزنة في نفس الوقت.</p>
+                <p>اختر إحدى الشخصيات من القائمة أعلاه أو من الأزرار أدناه لتعرف المزيد عنها!</p>
+            </div>
+            
+            <div class="character-buttons">
+                <button class="character-button" data-target="flat">
+                    <div class="emoji">🛌</div>
+                    <h3>المنبطح الدائم</h3>
+                    <p>تعرف على الكائن الذي يعتبر السرير والكنبة موطنه الأصلي</p>
+                </button>
+                
+                <button class="character-button" data-target="hungry">
+                    <div class="emoji">🍕</div>
+                    <h3>الجائع المزمن</h3>
+                    <p>اكتشف أسرار الكائن الذي يعتقد أن معدته بئر بلا قاع</p>
+                </button>
+                
+                <button class="character-button" data-target="radio">
+                    <div class="emoji">🎭</div>
+                    <h3>الراديو البشري</h3>
+                    <p>تعرف على الكائن الغامض الذي يعيش في عالمه الخاص</p>
+                </button>
+            </div>
+            
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-value">22</div>
+                    <div>ساعة نوم</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">∞</div>
+                    <div>تمرير لا نهائي</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-value">0</div>
+                    <div>إنجازات حقيقية</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="flat">
+            <h2>المنبطح الدائم 🛌</h2>
+            
+            <div class="character-card">
+                <h3>وصف الكائن</h3>
+                <p>هذا الكائن الفريد يعتبر السرير والكنبة موطنه الأصلي. يتميز بقدرة خارقة على النوم لساعات طويلة قد تصل إلى 22 ساعة متواصلة! نظامه اليومي يتكون من ثلاث محطات فقط: السرير → الكنبة → الحمام والعودة.</p>
+                <p>أي حركة إضافية قد تؤدي إلى انهيار النظام بالكامل، لذلك يتجنبها بأقصى ما يمكن.</p>
+            </div>
+            
+            <div class="funny-quote">
+                <p>"أنا لا أنام كثيراً، أنا فقط أخطط لاستراتيجيات النوم التالية!"</p>
+            </div>
+            
+            <div class="character-card">
+                <h3>مميزات المنبطح الدائم</h3>
+                <div class="achievement">
+                    <h4>مهارة التمدد العميق</h4>
+                    <p>يتمتع بقدرة فائقة على التمدد في أي مكان وأي زمان، خاصة أمام التلفاز.</p>
+                </div>
+                <div class="achievement">
+                    <h4>التخطيط الاستراتيجي للنوم</h4>
+                    <p>يستيقظ مخصوصاً ليدرس كم ساعة سينام تالية، ثم يعود للنوم لتنفيذ الخطة.</p>
+                </div>
+                <div class="achievement">
+                    <h4>الالتزام بالروتين</h4>
+                    <p>لا يحيد عن روتينه أبداً، حتى في أيام العطل والأعياد.</p>
+                </div>
+            </div>
+            
+            <button class="interactive-btn" onclick="showFlatMessage()">اضغط لترى رسالة المنبطح</button>
+        </section>
+        
+        <section id="hungry">
+            <h2>الجائع المزمن 🍕</h2>
+            
+            <div class="character-card">
+                <h3>وصف الكائن</h3>
+                <p>هذا الكائن يعتقد أن معدته عبارة عن بئر بلا قاع. مهمته الأساسية في الحياة هي إقناع نفسه بأنه جائع، حتى لو كان قد انتهى لتوه من وجبة دسمة.</p>
+                <p>تجده يتجول في المطبخ بشكل دوري، يفتح الثلاجة ويحدق في محتوياتها لعدة دقائق، ثم يغلقها ويعود بعد 10 دقائق ليفتحها مرة أخرى!</p>
+            </div>
+            
+            <div class="funny-quote">
+                <p>"أنا لا آكل كثيراً، معدتي فقط تحتاج إلى التحقق المستمر من وجود الطعام!"</p>
+            </div>
+            
+            <div class="character-card">
+                <h3>أنماط الأكل لدى الجائع المزمن</h3>
+                <div class="achievement">
+                    <h4>الأكل العاطفي</h4>
+                    <p>يأكل عندما يكون سعيداً، حزيناً، ملولاً، متحمساً، أو لا يشعر بشيء على الإطلاق.</p>
+                </div>
+                <div class="achievement">
+                    <h4>الأكل الوقائي</h4>
+                    <p>يأكل الآن خوفاً من أن يجوع لاحقاً، حتى لو كان لاحقاً بعد 5 دقائق فقط.</p>
+                </div>
+                <div class="achievement">
+                    <h4>الأكل من باب التجريب</h4>
+                    <p>يجرب طعماً جديداً كل يوم، لكنه ينتهي دائماً بالطلب من نفس المطعم.</p>
+                </div>
+            </div>
+            
+            <button class="interactive-btn" onclick="showHungryMessage()">اضغط لترى رسالة الجائع</button>
+        </section>
+        
+        <section id="radio">
+            <h2>الراديو البشري 🎭</h2>
+            
+            <div class="character-card">
+                <h3>وصف الكائن</h3>
+                <p>هذا الكائن الغامض يعيش في عالمه الخاص. العلماء ما زالوا يحاولون فهم سبب ضحكه المفاجئ من دون سبب واضح، ولماذا يرفض شرح السبب.</p>
+                <p>تجده يرقص بمفرده في المطبخ على نغمة الغسالة، أو يغني أغنية من تأليفه الخاص أثناء الاستحمام.</p>
+            </div>
+            
+            <div class="funny-quote">
+                <p>"الحفلة في رأبي مستمرة على مدار 24 ساعة، وأنتم مدعوون ولكن لا يمكنكم الحضور!"</p>
+            </div>
+            
+            <div class="character-card">
+                <h3>مظاهر الراديو البشري</h3>
+                <div class="achievement">
+                    <h4>المحادثات الذاتية</h4>
+                    <p>يقيم محادثات كاملة مع نفسه، أحياناً بلغات غير موجودة.</p>
+                </div>
+                <div class="achievement">
+                    <h4>الضحك المفاجئ</h4>
+                    <p>يضحك فجأة من ذكرى مضحكة حدثت قبل 3 سنوات، ثم يتوقف فجأة.</p>
+                </div>
+                <div class="achievement">
+                    <h4>الرقص التلقائي</h4>
+                    <p>يرقص على أي نغمة تسمعها أذناه، حتى لو كانت نغمة جرس الباب.</p>
+                </div>
+            </div>
+            
+            <button class="interactive-btn" onclick="showRadioMessage()">اضغط لترى رسالة الراديو</button>
+        </section>
+        
+        <section id="team">
+            <h2>الفريق المتكامل 🏆</h2>
+            
+            <div class="funny-quote">
+                <p>"معاً نحقق المستحيل: لا شيء!"</p>
+            </div>
+            
+            <div class="team-section">
+                <div class="team-member">
+                    <div class="emoji">🛌</div>
+                    <h3>المنبطح الدائم</h3>
+                    <p>مسؤول عن قسم الراحة والاسترخاء</p>
+                    <p>مهاراته: النوم العميق، التمدد الاستراتيجي، تجنب النشاط</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="emoji">🍕</div>
+                    <h3>الجائع المزمن</h3>
+                    <p>مسؤول عن قسم التغذية والتذوق</p>
+                    <p>مهاراته: الأكل العاطفي، فتح الثلاجة المتكرر، تذوق الهواء</p>
+                </div>
+                
+                <div class="team-member">
+                    <div class="emoji">🎭</div>
+                    <h3>الراديو البشري</h3>
+                    <p>مسؤول عن قسم الترفيه والضحك</p>
+                    <p>مهاراته: الضحك المفاجئ، الرقص التلقائي، التحدث مع النفس</p>
+                </div>
+            </div>
+            
+            <div class="character-card">
+                <h3>إنجازات الفريق الجماعية</h3>
+                <div class="achievement">
+                    <h4>كسر رقم قياسي في عدد ساعات التمرير</h4>
+                    <p>تمكن الفريق من قضاء 14 ساعة متواصلة في التمرير عبر منصات التواصل دون هدف محدد.</p>
+                </div>
+                <div class="achievement">
+                    <h4>البحث العميق في اللا شيء</h4>
+                    <p>أجري الفريق بحثاً عميقاً استمر 3 أيام حول موضوع "لماذا لا شيء؟" دون التوصل لاستنتاجات.</p>
+                </div>
+                <div class="achievement">
+                    <h4>تطوير نظام التمدد المتقدم</h4>
+                    <p>طور الفريق 17 وضعية تمدد مختلفة يمكن ممارستها دون مغادرة السرير.</p>
+                </div>
+            </div>
+            
+            <button class="interactive-btn" onclick="showTeamMessage()">اضغط لترى رسالة الفريق</button>
+        </section>
+    </div>
+    
+    <footer>
+        <p>© 2023 فريق الملل المحترف - جميع حقوق اللا شيء محفوظة</p>
+        <p>تم إنشاء هذا الموقع بدعم من: التمرير اللانهائي، الأكل من الملل، والتفكير المنطقي العميق في اللا شيء</p>
+    </footer>
+
+    <script>
+        // التنقل بين الصفحات
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                navigateToPage(this.getAttribute('data-target'));
+            });
+        });
+        
+        // إضافة حدث النقر لأزرار الشخصيات في الصفحة الرئيسية
+        document.querySelectorAll('.character-button').forEach(button => {
+            button.addEventListener('click', function() {
+                navigateToPage(this.getAttribute('data-target'));
+            });
+        });
+        
+        // دالة للتنقل بين الصفحات
+        function navigateToPage(targetId) {
+            // إزالة النشاط من جميع الروابط
+            document.querySelectorAll('.nav-link').forEach(l => l.classList.remove('active'));
+            
+            // إضافة النشاط للرابط المطلوب
+            document.querySelector(`.nav-link[data-target="${targetId}"]`).classList.add('active');
+            
+            // إخفاء جميع الأقسام
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // إظهار القسم المطلوب
+            document.getElementById(targetId).classList.add('active');
+            
+            // التمرير لأعلى الصفحة
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        
+        // وظائف التفاعل مع الأزرار
+        function showFlatMessage() {
+            alert("رسالة من المنبطح الدائم: \n\n'أنا لا أنام كثيراً، أنا فقط أتدرب على البطولة العالمية في النوم! إذا احتجتني، سأكون على الكنبة... نائماً.'");
+        }
+      
